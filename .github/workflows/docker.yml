@@ -3,12 +3,19 @@
 #   - push to main      -> tag "edge"
 #   - Tag vX.Y.Z        -> tags "X.Y.Z", "X.Y", "latest" - with the signed app APK in the image
 #                          (the bridge offers it to the app as an update, /api/app/update)
+#   - pull request      -> both images are built for both platforms, nothing is logged in or pushed (checks e.g.
+#                          Dependabot's updates of the docker/* actions before they reach main)
 name: Docker image
 
 on:
   push:
     branches: [main]
     tags: ["v*"]
+    paths:
+      - "bridge/**"
+      - "vision/**"
+      - ".github/workflows/docker.yml"
+  pull_request:
     paths:
       - "bridge/**"
       - "vision/**"
@@ -33,6 +40,7 @@ jobs:
     steps:
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -42,6 +50,10 @@ jobs:
           owner="${GITHUB_REPOSITORY_OWNER,,}"
           dst="ghcr.io/${owner}/kobra-spoolman-base:${BASE_SRC/:/-}"
           echo "image=$dst" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # pull requests may not write packages: build on the public copy from the last run on main
+            docker buildx imagetools inspect "$dst" > /dev/null; exit 0
+          fi
           for wait in 0 30 90 180; do
             sleep "$wait"
             for src in "public.ecr.aws/docker/library/$BASE_SRC" "docker.io/library/$BASE_SRC"; do
@@ -75,6 +87,7 @@ jobs:
       - uses: docker/setup-buildx-action@v3
 
       - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -95,11 +108,11 @@ jobs:
           context: bridge
           platforms: linux/amd64,linux/arm64
           build-args: BASE=${{ needs.base.outputs.image }}
-          push: true
+          push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-to: ${{ github.event_name != 'pull_request' && 'type=gha,mode=max' || '' }}
 
   vision:
     needs: base
@@ -109,6 +122,7 @@ jobs:
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -125,8 +139,8 @@ jobs:
           context: vision
           platforms: linux/amd64,linux/arm64
           build-args: BASE=${{ needs.base.outputs.image }}
-          push: true
+          push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=vision
-          cache-to: type=gha,mode=max,scope=vision
+          cache-to: ${{ github.event_name != 'pull_request' && 'type=gha,mode=max,scope=vision' || '' }}

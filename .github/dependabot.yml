@@ -1,10 +1,14 @@
 # Dependency updates, weekly and grouped (one pull request per ecosystem). Every update still goes through CI and a
 # human review; nothing is merged automatically.
+# pip: the requirement files give ranges (e.g. pillow>=12,<14) and the images install the newest version inside them,
+# so a pull request only comes when a new release falls outside a range (increase-if-necessary) - not one per release.
+# docker.yml builds both images on pull requests (without pushing), so updates of the docker/* actions are tested.
 # Not covered: the Python base image of bridge/ and vision/ (ARG BASE in the Dockerfiles must match BASE_SRC in
 # .github/workflows/docker.yml - change both together by hand).
 version: 2
 updates:
   - package-ecosystem: pip
+    versioning-strategy: increase-if-necessary
     directory: /bridge/app
     schedule:
       interval: weekly
@@ -15,6 +19,7 @@ updates:
     open-pull-requests-limit: 3
 
   - package-ecosystem: pip
+    versioning-strategy: increase-if-necessary
     directory: /vision
     schedule:
       interval: weekly
@@ -25,6 +30,7 @@ updates:
     open-pull-requests-limit: 3
 
   - package-ecosystem: pip
+    versioning-strategy: increase-if-necessary
     directory: /
     schedule:
       interval: weekly
