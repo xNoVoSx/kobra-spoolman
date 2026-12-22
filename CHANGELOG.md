@@ -11,6 +11,9 @@ Changes to the Orca patches and build: [orca-kobra CHANGELOG](https://github.com
 ### Changed
 - Dependencies: Pillow 13 is allowed (bridge and kobra-vision; `pillow<14`). Bridge tests pass with Pillow 13.0.0,
   aiohttp 3.14.5 and aiomqtt 2.5.1.
+- app: build and libraries updated – Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, CameraX 1.7.0, ZXing 3.6.0, OkHttp 5.5.1,
+  kotlinx-serialization 1.13.0, DataStore 1.3.0, Core KTX 1.20.0, Activity Compose 1.13.1, Lifecycle 2.11.1
+  (Compose BOM stays 2026.09.00). Unit tests, build and lint pass.
 
 ## [4.6.2] – 2026-10-28
 
