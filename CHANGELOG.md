@@ -8,6 +8,10 @@ Changes to the Orca patches and build: [orca-kobra CHANGELOG](https://github.com
 
 ## [Unreleased]
 
+### Changed
+- Dependencies: Pillow 13 is allowed (bridge and kobra-vision; `pillow<14`). Bridge tests pass with Pillow 13.0.0,
+  aiohttp 3.14.5 and aiomqtt 2.5.1.
+
 ## [4.6.2] – 2026-10-28
 
 ### Fixed
