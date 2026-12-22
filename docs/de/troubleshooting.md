@@ -31,6 +31,9 @@ für Orca `~/.config/OrcaSlicer/log/python_*.log`.
 | Orca-Panel: *Bridge nicht erreichbar* | Bridge-Adresse unter Plugins → Kobra Spoolman → Konfiguration eintragen. |
 | Orca-Panel erscheint nicht | *Kobra Spoolman* im Plugins-Dialog ausführen; Orca-Log prüfen. |
 | App unterwegs: *Bridge nicht erreichbar* | *Einstellungen → Fernzugriff → Test* zeigt jeden Weg. VPN: Ist es an, erreicht es die Adresse der Bridge? Home Assistant: *Token abgelehnt* = neuer langlebiger Token; *keine Ingress-Sitzung* = HA ohne Supervisor (Container/Core) oder die Bridge ist kein Add-on; *verweigert diesem Benutzer das Add-on* = der Benutzer des Tokens ist kein Administrator (das Add-on ist nur für Admins); Ingress-Pfad leer = die Bridge einmal in der HA-Seitenleiste öffnen (Bridge ≥ 4.6.0). |
+| *Verbindung zum Druckkopf (nozzle_mcu) wackelt* | Klipper muss Daten an den Druckkopf immer wieder neu senden. Meist ist das Kopfkabel oder einer seiner Stecker locker – ausschalten, beide Enden neu stecken, das Kabel an den Stellen prüfen, wo es sich bewegt. *Hauptplatine (mcu)* = die USB-Verbindung zwischen Drucker und Klipper-Rechner (Kabel, Stecker, Netzteil des Pi). Mainsail → *Maschine* → `mcu` / `nozzle_mcu` zeigt die Zähler `bytes_retransmit` / `bytes_invalid`. |
+| *Klipper angehalten: Verbindung zu … verloren* | Klipper hat eine Platine verloren und den Druck angehalten. Kabel wie oben prüfen, dann *Firmware neu starten* (Mainsail oder Display). Die Meldung sagt, wie oft davor neu gesendet wurde – keinmal heißt, die Platine war auf einmal weg (Strom, Reset), oft heißt Wackelkontakt. |
+| *Klipper angehalten: „Timer too close“* | Der Klipper-Rechner kam nicht hinterher (CPU-Last, langsame SD-Karte, USB). Firmware neu starten; kommt es wieder, nachsehen, was auf dem Rechner sonst läuft. |
 
 ## Slots und Drucken
 

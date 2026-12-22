@@ -2,13 +2,17 @@
 
 from .i18n import tr
 
-__version__ = "4.6.2"
+__version__ = "4.7.0"
 __app_name__ = "ace-lane-bridge"
 __description__ = "Kobra S1 with ACE 2 Pro ↔ Spoolman ↔ OrcaSlicer"
 
 # Newest version first, shown in the web UI under "Settings" (the last 10 versions; the full history is in
 # CHANGELOG.md). Texts in English, German in locale/de.json.
 CHANGELOG = [
+    ("4.7.0", "2026-12-22", [
+        tr("Connection watch: a yellow message when Klipper keeps resending data to the print head or the main board – usually a loose cable or plug, before the print stops with a lost connection"),
+        tr("When Klipper has stopped, the message says why in plain words and what to check, instead of only “Klipper is not ready”"),
+    ]),
     ("4.6.2", "2026-10-28", [
         tr("Dryer: the bridge reads ACEPRO's highest drying temperature (max_dryer_temperature, default 60 °C) and stays below it – before, ASA/ABS at 65 °C were refused and the bridge retried quietly every hour. If the driver still refuses a start, the dryer card and the messages say why"),
     ]),

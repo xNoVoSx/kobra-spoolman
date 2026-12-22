@@ -169,7 +169,9 @@ def messages(bridge: "Bridge", reach: List[Dict[str, Any]], now: float) -> List[
     if not moon.connected:
         out.append(_msg("error", tr("Printer not reachable (Moonraker)"), "printer"))
     elif not moon.klippy_ready:
-        out.append(_msg("error", tr("Klipper is not ready"), "klippy"))
+        mw = getattr(bridge, "mcu_watch", None)
+        out.append(_msg("error", (mw.shutdown_message() if mw is not None else None) or tr("Klipper is not ready"),
+                        "klippy"))
     elif state == "paused":
         out.append(_msg("error", tr("Print paused: {why}", why=ps["message"]) if ps.get("message")
                         else tr("Print paused"), "paused"))
@@ -188,6 +190,9 @@ def messages(bridge: "Bridge", reach: List[Dict[str, Any]], now: float) -> List[
     usb = getattr(bridge, "usb", None)
     if usb is not None and usb.message():
         out.append(_msg("error", usb.message(), "usb"))
+    mw = getattr(bridge, "mcu_watch", None)
+    for key, text in (mw.warnings() if mw is not None else []):
+        out.append(_msg("warn", text, key))
     cl = getattr(bridge, "clog", None)
     if cl is not None and cl.message():
         out.append(_msg("error", cl.message(), "clog"))

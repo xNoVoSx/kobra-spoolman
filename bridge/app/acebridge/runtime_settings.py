@@ -109,6 +109,9 @@ SPECS: List[Spec] = [
     # messages
     Spec("low_spool_g", tr("Messages"), tr("“Spool almost empty” below"), "float", 0, 1000, "g"),
     Spec("reach_reserve_pct", tr("Messages"), tr("Reserve for “spool not enough”"), "float", 0, 50, "%"),
+    Spec("mcu_watch", tr("Messages"), tr("Watch the printer's connections (main board, print head)"), "bool",
+         help=tr("Warns when Klipper has to resend data to a board again and again – usually a loose cable or plug – "
+                 "and explains in plain words why Klipper stopped")),
     # consumption
     Spec("book_usage", tr("Consumption"), tr("Book consumption in Spoolman"), "bool",
          help=tr("Off: only measure and show, change nothing in Spoolman")),

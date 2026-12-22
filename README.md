@@ -53,7 +53,9 @@ aux fan, exhaust fan, flow, pressure advance, retraction. From then on:
   the ACE stays on, the consumption is booked on the chosen spool) and **swappable hotends** (PID, nozzle size and
   Z correction per hotend, Auto PA per nozzle, a file for the wrong nozzle is stopped) and an **empty spool without a
   matching one asks** which loaded spool to continue with — each one with its own off switch. With ACEPRO a slot can
-  also be **ejected** (filament pulled out of the ACE) from the display, the web UI or the app.
+  also be **ejected** (filament pulled out of the ACE) from the display, the web UI or the app. Without any module,
+  a **connection watch** warns when Klipper keeps resending data to the print head or the main board (a loose cable
+  or plug, before the print stops) and says in plain words why Klipper stopped.
 - A view for the **printer's own touchscreen** (`/display`, 800×480): status, a print screen that opens by itself
   with the file's preview, and every switch — shown by a kiosk browser on the Klipper Pi.
 - Live **3D view** of the running print in the spool colours, a **home-screen widget**, and every bridge setting

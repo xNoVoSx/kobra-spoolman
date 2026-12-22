@@ -61,6 +61,7 @@ of our RFID tags are assigned by themselves when you insert them — the tags ar
 | Z offset per filament | first-layer Z offset from the filament in Spoolman | Klipper setup, macro `KOBRA_START` | on when installed; *Features* | none | – | yes |
 | Resume after a power loss | continues an interrupted print at the right height | Klipper setup, module `kobra_resume` | on when installed; *Features* | writes the print position regularly | – | yes |
 | Clog detection | compares the extruder with the filament encoder, warns or pauses | Klipper setup, module `kobra_clog` | on when installed; *Features* | none | – | yes |
+| Connection watch | warns when Klipper keeps resending data to the print head or main board (loose cable or plug), says in plain words why Klipper stopped | Klipper setup (any Klipper, no module) | on by default; *Features* | one small query every 10 s | – | yes |
 | Swappable hotends | PID, nozzle size and Z correction per hotend, Auto PA per nozzle, a file for the wrong nozzle is stopped | Klipper setup, module `kobra_nozzle` | on when installed; *Features* | none | – | yes |
 | Direct feed | filament by hand straight into the toolhead (TPU …), booked on the chosen spool | Klipper setup, module `kobra_direct` | on when installed; *ACE page → Direct feed* ([usage](usage.md#direct-feed-filament-straight-into-the-toolhead)) | none | – | yes |
 | Eject a slot | pulls the filament out of the ACE so the spool can come off | ACEPRO (Klipper) | always there: slot card, app spool card, display *Control → Filament* | none | – | yes |

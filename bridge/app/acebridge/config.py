@@ -84,6 +84,8 @@ class Config:
     # telemetry recorder: raw data of every print (real changes only)
     telemetry: bool = field(default_factory=lambda: _bool("TELEMETRY", True))
     telemetry_keep: int = field(default_factory=lambda: _int("TELEMETRY_KEEP", 30))
+    # connection watch of Klipper's MCUs: early warning on retransmissions, plain-word shutdown reason (mcuwatch.py)
+    mcu_watch: bool = field(default_factory=lambda: _bool("MCU_WATCH", True))
 
     # consumption booking
     book_usage: bool = field(default_factory=lambda: _bool("BOOK_USAGE", True))

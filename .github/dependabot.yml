@@ -1,0 +1,55 @@
+# Dependency updates, weekly and grouped (one pull request per ecosystem). Every update still goes through CI and a
+# human review; nothing is merged automatically.
+# Not covered: the Python base image of bridge/ and vision/ (ARG BASE in the Dockerfiles must match BASE_SRC in
+# .github/workflows/docker.yml - change both together by hand).
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /bridge/app
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      bridge:
+        patterns: ["*"]
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: pip
+    directory: /vision
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      vision:
+        patterns: ["*"]
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      dev-tools:
+        patterns: ["*"]
+    open-pull-requests-limit: 2
+
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      android:
+        patterns: ["*"]
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 2

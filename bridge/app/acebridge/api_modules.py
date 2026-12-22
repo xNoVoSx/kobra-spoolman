@@ -363,6 +363,10 @@ def add_routes(r: web.RouteTableDef, bridge: "Bridge", ctx: Ctx) -> None:
     async def clog_state(_):
         return json_response(bridge.clog.view())
 
+    @r.get("/api/mcu")
+    async def mcu_state(_):
+        return json_response(bridge.mcu_watch.view())
+
     @r.post("/api/clog/switch")
     @need_device
     async def clog_switch(request: web.Request):

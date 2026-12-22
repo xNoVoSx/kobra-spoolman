@@ -254,6 +254,21 @@ viel zu wenig, zeigen Übersicht und App **Verstopfung?** mit den Zahlen – Dü
 Standard des Moduls), *Nur warnen* oder *Pausieren*. Werkzeugwechsel werden nicht geprüft (dort bewegt die ACE das
 Filament selbst), der Direkteinzug auch nicht.
 
+## Verbindungswächter
+
+*Nur Klipper – geht mit jedem Klipper, ohne Zusatzmodul; unter Rinkhals nicht verfügbar.*
+
+Klipper zählt je Platine (Hauptplatine `mcu`, Druckkopf `nozzle_mcu`), wie viel es neu senden musste und wie viel kaputt
+ankam. Bei einer gesunden Leitung bewegen sich diese Zähler kaum. Ein lockeres Kopfkabel oder ein Stecker zeigt sich zuerst
+als Neu-Senden – Minuten später hält Klipper mit *Lost communication with MCU* an. Die Bridge liest die Zähler alle 10 s
+und zeigt eine gelbe Meldung **Verbindung zum Druckkopf wackelt** (Weboberfläche, App, Home Assistant), wenn sie in drei
+oder mehr Abfragen innerhalb von 10 Minuten gestiegen sind, oder sobald kaputte Daten ankommen. Sie warnt nur, sie
+pausiert keinen Druck.
+
+Hat Klipper angehalten, sagt die rote Meldung statt *Klipper ist nicht bereit* verständlich, was passiert ist – z. B.
+*Verbindung zum Druckkopf verloren – Kopfkabel und seine Stecker prüfen, dann die Firmware neu starten* – und wie oft
+davor neu gesendet wurde. Schalter: *Funktionen* oder *Einstellungen → Meldungen* (`MCU_WATCH`).
+
 ## Direkteinzug (Filament direkt in den Druckkopf)
 
 *Nur Klipper – braucht das Klipper-Modul `kobra_direct` am Drucker (nicht Teil dieses Repos).*

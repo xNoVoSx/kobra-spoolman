@@ -275,6 +275,20 @@ the overview and the app show **Clog?** with the numbers — check the nozzle an
 *Detect clogs* switches it off and sets the reaction: *Log only* (only the printer's log, the module's default),
 *Warn only* or *Pause print*. Tool changes are not checked (the ACE moves the filament itself), nor is direct feed.
 
+## Connection watch
+
+*Klipper only — works with any Klipper, no extra module needed; not available on Rinkhals.*
+
+Klipper counts per board (main board `mcu`, print head `nozzle_mcu`) how much it had to send again and how much arrived
+broken. On a healthy line these counters barely move. A loose toolhead cable or plug shows up as retransmissions
+first — minutes later Klipper stops with *Lost communication with MCU*. The bridge reads the counters every 10 s and
+shows a yellow message **Connection to the print head unstable** (web UI, app, Home Assistant) when they rose in three
+or more checks within 10 minutes, or as soon as any broken data arrives. It only warns, it never pauses a print.
+
+When Klipper has stopped, the red message says in plain words what happened instead of *Klipper is not ready* — e.g.
+*connection to the print head lost – check the toolhead cable and its plugs, then restart the firmware* — and how many
+retransmissions came before it. Switch: *Features* or *Settings → Messages* (`MCU_WATCH`).
+
 ## Direct feed (filament straight into the toolhead)
 
 *Klipper only — needs the Klipper module `kobra_direct` on the printer (not part of this repo).*

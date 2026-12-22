@@ -8,6 +8,21 @@ Changes to the Orca patches and build: [orca-kobra CHANGELOG](https://github.com
 
 ## [Unreleased]
 
+## [4.7.0] – 2026-12-22
+
+### Added
+- **Connection watch** (Klipper, no module needed): the bridge reads Klipper's counters per board (`mcu`,
+  `nozzle_mcu`: `bytes_retransmit`, `bytes_invalid`) every 10 s. Rising in three or more checks within 10 minutes,
+  or any broken bytes, gives a yellow message *Connection to the print head unstable – check the toolhead cable and
+  its plugs* (web UI, app, Home Assistant) — a loose toolhead plug showed up as retransmissions minutes before Klipper
+  stopped with *Lost communication with MCU 'nozzle_mcu'*. It only warns, it never pauses. Switch: Features page,
+  *Settings → Messages* or `MCU_WATCH`. `GET /api/mcu` shows the counters.
+- When Klipper has stopped, the red message says why in plain words (connection to the print head / main board lost,
+  an MCU fault with its reason, *Timer too close*) and what to check, instead of only *Klipper is not ready* — plus
+  how many retransmissions came before it.
+- Dependabot proposes updates for the bridge, kobra-vision, app and workflow dependencies (weekly, grouped; the
+  Python base image stays manual).
+
 ### Changed
 - Dependencies: Pillow 13 is allowed (bridge and kobra-vision; `pillow<14`). Bridge tests pass with Pillow 13.0.0,
   aiohttp 3.14.5 and aiomqtt 2.5.1.

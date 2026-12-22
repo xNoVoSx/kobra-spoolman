@@ -211,6 +211,7 @@ running) and adds `start_seq` (`paused`, `requested`, `step`); the booking logic
 | `switches.py` | all of them | one list of the modules' switches for display, web and app (`/api/switches`); sends only listed commands |
 | `machine.py` | toolhead, T0–T3, ACEPRO | display control: home, jog, extrude, load/unload, fixed macros — fixed commands with limits, locked while printing |
 | `files.py`, `prompts.py` | Moonraker files, `action:prompt_*` | display: print files with slot check and start; macro prompts (buttons send only the G-code the macro gave them) |
+| `mcuwatch.py` | — (Klipper's `mcu` objects, `last_stats`, polled every 10 s; `/printer/info` after a shutdown) | retransmissions per MCU → warning; shutdown reason in plain words |
 | `clog.py` | `kobra_clog` | `suspect` → alarm until the filament moves normally again; switch and reaction (`warn`/`pause`) |
 | `phase.py` | `kobra_phase` (+ `kobra_pa`, `ace`, console) | print phase text for web, app, display and MQTT (`printer.phase`); read only |
 | `startseq.py` | `kobra_seq` | print start running: pause/resume/cancel → `printer.kobra_seq.control`; paused start → state `paused` + `start_seq` for the UIs |

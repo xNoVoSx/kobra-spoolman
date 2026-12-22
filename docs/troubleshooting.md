@@ -31,6 +31,9 @@ Orca, `~/.config/OrcaSlicer/log/python_*.log`.
 | Orca panel: *Bridge not reachable* | Set the bridge address under Plugins → Kobra Spoolman → Configuration. |
 | Orca panel does not appear | Run *Kobra Spoolman* from the Plugins dialog; check the Orca log. |
 | App away from home: *Bridge not reachable* | *Settings → Remote access → Test* shows each way. VPN: is the VPN on, does it reach the bridge's address? Home Assistant: *refused the token* = new long-lived token; *gave no ingress session* = HA without Supervisor (Container/Core) or the bridge is not an add-on; *refuses this user the add-on* = the token's user is no administrator (the add-on is admin-only); empty ingress path = open the bridge once in the HA sidebar (bridge ≥ 4.6.0). |
+| *Connection to the print head (nozzle_mcu) unstable* | Klipper keeps resending data to the print head. Usually the toolhead cable or one of its plugs is loose — switch off, reseat both ends, check the cable for kinks where it moves. *Main board (mcu)* = the USB connection between printer and Klipper computer (cable, plug, power supply of the Pi). Mainsail → *Machine* → `mcu` / `nozzle_mcu` shows the counters `bytes_retransmit` / `bytes_invalid`. |
+| *Klipper stopped: connection to … lost* | Klipper lost a board and stopped the print. Fix the cable as above, then *Restart firmware* (Mainsail or the display). The message says how many retransmissions came before — none means the board dropped at once (power, reset), many means a bad contact. |
+| *Klipper stopped: “Timer too close”* | The Klipper computer could not keep up (CPU load, slow SD card, USB). Restart the firmware; if it repeats, look at what else runs on that computer. |
 
 ## Slots and printing
 

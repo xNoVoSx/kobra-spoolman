@@ -52,7 +52,9 @@ Lüfter, Hilfslüfter, Abluft, Flow, Pressure Advance, Retraction. Ab dann:
   und Z-Korrektur je Hotend, Auto-PA je Düse, eine Datei für die falsche Düse wird gestoppt) und bei **leerer Spule
   ohne passenden Ersatz die Frage**, mit welcher geladenen Spule es weitergeht – jedes mit eigenem Aus-Schalter. Mit
   ACEPRO lässt sich ein Slot außerdem **auswerfen** (Filament aus der ACE ziehen) – am Display, in der Weboberfläche
-  oder in der App.
+  oder in der App. Ohne Modul warnt ein **Verbindungswächter**, wenn Klipper Daten an den Druckkopf oder die
+  Hauptplatine immer wieder neu senden muss (lockeres Kabel oder Stecker, bevor der Druck stehen bleibt), und sagt
+  verständlich, warum Klipper angehalten hat.
 - Eine Ansicht fürs **Display des Druckers** (`/display`, 800×480): Status, eine Druckansicht, die bei Druckstart
   von selbst kommt, mit dem Vorschaubild der Datei, und alle Schalter – angezeigt von einem Kiosk-Browser auf dem
   Klipper-Pi.

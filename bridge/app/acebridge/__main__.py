@@ -40,6 +40,7 @@ from .filament_z import FilamentZSync
 from .pa import OBJ as PA_OBJ, PaSync
 from .printcheck import PrintGuard
 from .clog import Clog
+from .mcuwatch import McuWatch
 from .files import Files
 from .machine import Machine
 from .switches import Switches
@@ -77,6 +78,7 @@ class Bridge:
         self.spare = Spare(self.moon, self.slots)
         self.resume = Resume(self.moon, self.slots)
         self.clog = Clog(self.moon)
+        self.mcu_watch = McuWatch(cfg, self.moon)                 # retransmissions per MCU, shutdown reason
         self.usb = UsbTunnel(self.moon)                           # USB watchdog on the Klipper computer (Moonraker DB)
         self.switches = Switches(self.moon, self.usb)
         self.machine = Machine(self.moon, self.sm, self.slots)
@@ -236,6 +238,7 @@ class Bridge:
                 await self.pa.tick()         # auto PA: Spoolman state of the slots to Klipper (only on change)
                 await self.filament_z.tick()  # Z offset per slot to KOBRA_START (only on change)
                 await self.usb.tick()        # state of the USB watchdog (every 30 s)
+                await self.mcu_watch.tick()  # MCU connections (every 10 s)
             except Exception:  # noqa: BLE001
                 log.exception("Ticker error")
 

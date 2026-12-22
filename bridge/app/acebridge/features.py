@@ -65,6 +65,10 @@ FEATURES: List[Feature] = [
             tr("Loads the print file: 3D model, remaining amount per spool, layer progress"), "setting", ("render",)),
     Feature("dryer_auto", "comfort", tr("Drying automatically"), tr("Damp spools are dried when they are inserted"),
             "setting", ("auto_dry_on_insert",), tr("ACE with dryer")),
+    Feature("mcu_watch", "comfort", tr("Connection watch"),
+            tr("Warns early when the printer's main board or print head keeps losing data (loose cable or plug), and "
+               "says in plain words why Klipper stopped"), "setting", ("mcu_watch",), tr("Klipper setup"),
+            klipper_only=True),
     Feature("recording", "comfort", tr("Print recordings"),
             tr("Raw data of every print for checking the bookings later"), "setting", ("telemetry",)),
     Feature("mqtt", "integration", "Home Assistant / MQTT",
@@ -113,6 +117,7 @@ DOC_HEADINGS = {
     "filament_z": ("Z offset per filament", "Z-Versatz pro Filament"),  # i18n: German doc heading
     "powerloss": ("Resume after a power loss", "Fortsetzen nach Stromausfall"),  # i18n: German doc heading
     "clog": ("Clog detection", "Verstopfung erkennen"),  # i18n: German doc heading
+    "mcu_watch": ("Connection watch", "Verbindungswächter"),  # i18n: German doc heading
     "hotends": ("Swappable hotends", "Wechsel-Hotends"),  # i18n: German doc heading
     "endless": ("When a filament is used up", "Wenn ein Filament leer ist"),  # i18n: German doc heading
     "spare": ("When a filament is used up", "Wenn ein Filament leer ist"),  # i18n: German doc heading
