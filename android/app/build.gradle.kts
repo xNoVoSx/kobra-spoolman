@@ -18,7 +18,12 @@ val releaseKeystore: String? = System.getenv("ANDROID_KEYSTORE_PATH")
 
 android {
     namespace = "io.github.xnovosx.kobraspoolman"
-    compileSdk = 37
+    compileSdk {
+        // Compose 1.13 (BOM 2026.12) needs the 37.1 minor SDK.
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "io.github.xnovosx.kobraspoolman"
