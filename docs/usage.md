@@ -77,6 +77,16 @@ filament), optionally **Insert right away** into a slot. In the app you can also
 app's scan sheet *Scan a QR code instead* opens the spool from its Spoolman QR code — put it into a slot and write
 its tags from there; the tag of an old spool body moves to it and the app offers to archive the old spool.
 
+**From a label photo** (app ≥ 1.24.0, bridge ≥ 4.8.0): *New spool → Photograph the label*. Check the form — text
+recognition can be wrong, and most labels name neither the exact colour shade nor always the maker — then *Create
+spool*; the tag is written as usual. If the filament exists, only a spool is added. A new colour of a product line you
+already have takes its temperatures, density and price. The barcode is kept as the filament's article number, so the
+next roll of it is recognised right away.
+
+**Reusing a sticker:** open the card of the spool it should belong to and press *Write tags* / *Rewrite tags* — the
+old content is overwritten. A written sticker that belongs to no spool offers *Overwrite for a spool* when scanned.
+Original Anycubic tags are write-protected.
+
 ## Loading a spool into the ACE
 
 On the slot card press **Change spool** (or **Assign spool** for an empty slot) and pick the

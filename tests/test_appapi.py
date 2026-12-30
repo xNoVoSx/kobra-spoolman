@@ -478,3 +478,17 @@ def test_remote_tells_paired_devices_the_ingress_path(api):
     assert call("GET", "/api/app/remote")[1] == {"ha_ingress": None, "addon": False}
     bridge.ingress._set("/api/hassio_ingress/tok123", "test")
     assert call("GET", "/api/app/remote")[1]["ha_ingress"] == "/api/hassio_ingress/tok123"
+
+
+def test_label_proposal_route(api):
+    _, call = api
+    lines = {"lines": ["PETG2.0 Black Ø1.75mm", "07460927E 1kg"], "barcodes": ["07460927E"]}
+    status, p = call("POST", "/api/app/label", lines, token=None)
+    assert status == 200 and p["vendor"] == "Sunlu" and p["name"] == "PETG 2.0 Black" and p["match"] is None
+    assert call("POST", "/api/app/label", {"lines": []}, token=None)[0] == 400
+    # the proposal goes straight into the normal create endpoint
+    body = dict(p["filament"], name=p["name"], vendor_id=p["vendor_id"], color_hex=p["color_hex"],
+                article_number=p["barcode"])
+    status, res = call("POST", "/api/app/filament", body)
+    assert status == 201, res
+    assert call("POST", "/api/app/label", lines, token=None)[1]["match"] == res["filament"]["filament_id"]

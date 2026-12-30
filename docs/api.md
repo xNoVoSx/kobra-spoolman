@@ -461,6 +461,7 @@ needs `Authorization: Bearer <device key>` from [pairing](#pairing-devices) (401
 | POST | `/api/app/filament` | create a filament: native fields + `extra`; only the fields sent are stored |
 | POST | `/api/app/filament/{id}/copy` | new colour of a product line: `{"name", "color_hex", …}` override the copy |
 | PATCH | `/api/app/filament/{id}` | change fields; `null` clears one (back to template / Orca base profile) |
+| POST | `/api/app/label` | `{"lines": [...], "barcodes": [...]}` read from a label photo → proposal: `match` (existing filament) or `vendor`, `vendor_id`, `name`, `color_hex`, `filament` (body for `POST /api/app/filament`), `barcode`, `copied_from`. Writes nothing |
 | POST | `/api/app/spool` | `{"filament_id", "initial_weight"?, "spool_weight"?, "price"?, "lot_nr"?, "comment"?, "slot"?}` |
 | PATCH | `/api/app/spool/{id}` | `remaining_weight`, `initial_weight`, `spool_weight`, `price`, `lot_nr`, `comment`, `location` (shelf only — slots go through the assignment) |
 | POST | `/api/app/spool/{id}/location` | `{"slot": 1–4}` or `{"slot": null}` (shelf) |

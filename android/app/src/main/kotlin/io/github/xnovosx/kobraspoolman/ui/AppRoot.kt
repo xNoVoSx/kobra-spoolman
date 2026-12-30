@@ -80,6 +80,7 @@ fun AppRoot(vm: AppViewModel, scanner: TagScanner) {
     var unknownTag by remember { mutableStateOf<String?>(null) }
     var blankTag by remember { mutableStateOf<String?>(null) }
     var writeFor by remember { mutableStateOf(false) }
+    var unknownOriginal by remember { mutableStateOf(false) }   // Anycubic's own tags are locked: no overwriting
     var linkTagUid by remember { mutableStateOf<String?>(null) }
     var fillSlot by remember { mutableStateOf<Int?>(null) }
     var dryerOpen by remember { mutableStateOf(false) }
@@ -131,7 +132,10 @@ fun AppRoot(vm: AppViewModel, scanner: TagScanner) {
             when (r) {
                 is ScanResult.Known -> nav.navigate("spool/${r.spoolId}") { launchSingleTop = true }
                 is ScanResult.Filament -> nav.navigate("new?filament=${r.filamentId}") { launchSingleTop = true }
-                is ScanResult.Unknown -> if (r.blank) blankTag = r.uid else unknownTag = r.uid
+                is ScanResult.Unknown -> if (r.blank) blankTag = r.uid else {
+                    unknownOriginal = r.original
+                    unknownTag = r.uid
+                }
             }
         }
     }
@@ -246,9 +250,28 @@ fun AppRoot(vm: AppViewModel, scanner: TagScanner) {
                     onLoad = { vm.loadCatalog() },
                     onNewFilament = { nav.navigate("filament/new") },
                     onCancel = { nav.popBackStack() },
+                    onLabel = {
+                        vm.clearLabel()
+                        nav.navigate(if (uid == null) "label" else "label?uid=$uid")
+                    },
                     onCreate = { req ->
                         // after creating, write the tag right away ("Later" leads to the spool card)
                         vm.createSpool(req, uid) { sp ->
+                            nav.navigate("tag/${sp.spoolId}") { popUpTo("slots") }
+                        }
+                    })
+            }
+            composable("label?uid={uid}", arguments = listOf(
+                navArgument("uid") { nullable = true; defaultValue = null })) { entry ->
+                val uid = entry.arguments?.getString("uid")
+                val proposal by vm.label.collectAsState()
+                val context = LocalContext.current
+                LabelScreen(catalog, proposal, canWrite, busy, padding,
+                    onLoad = { vm.loadCatalog() },
+                    onPhoto = { vm.readLabel(context, it) },
+                    onCancel = { nav.popBackStack() },
+                    onCreate = { form ->
+                        vm.createFromLabel(form, uid) { sp ->
                             nav.navigate("tag/${sp.spoolId}") { popUpTo("slots") }
                         }
                     })
@@ -354,7 +377,13 @@ fun AppRoot(vm: AppViewModel, scanner: TagScanner) {
             title = { Text(tr("Unknown tag")) },
             text = { Text(tr("This tag ({uid}) is written but belongs to no spool yet – e.g. an original Anycubic tag.", "uid" to uid)) },
             confirmButton = {
-                TextButton(onClick = { unknownTag = null; nav.navigate("new?uid=$uid") }) { Text(tr("New spool")) }
+                Column(horizontalAlignment = Alignment.End) {
+                    TextButton(onClick = { unknownTag = null; nav.navigate("new?uid=$uid") }) { Text(tr("New spool")) }
+                    // a sticker written before (e.g. reused from an old spool): write the chosen spool onto it
+                    if (!unknownOriginal) {
+                        TextButton(onClick = { unknownTag = null; writeFor = true }) { Text(tr("Overwrite for a spool")) }
+                    }
+                }
             },
             dismissButton = {
                 TextButton(onClick = { unknownTag = null; linkTagUid = uid }) { Text(tr("Link with an existing one")) }

@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING, Any, Callable, Dict, Iterable, List, Optional,
 
 from aiohttp import web
 
-from . import __version__, acemodel, appupdate, control, phase, startseq
+from . import __version__, acemodel, appupdate, control, label, phase, startseq
 from .assets import TAG as UI_TAG
 from .orca_profiles import FIELD_MAP
 from .profiles import basic_info, color_hex, find_template, orca_filament_id
@@ -659,6 +659,19 @@ class AppApi:
                 "orca_bases": self.orca_bases(),
                 "shelf_location": b.cfg.shelf_location,
             })
+
+        @r.post("/api/app/label")
+        @handler(write=False)
+        async def label_read(request):
+            """Text and barcodes of a photographed filament label -> what to create (nothing is written)."""
+            body = await self._json(request)
+            lines, codes = label.clean_lines(body.get("lines")), label.clean_barcodes(body.get("barcodes"))
+            if not lines and not codes:
+                raise AppError(400, tr("Nothing could be read from the photo"))
+            sm = b.sm
+            return json_response(label.propose(
+                lines, codes, [f for f in sm.filaments if not sm.is_template(f)],
+                [v for v in sm.vendors if v.get("name") != b.cfg.template_vendor], colour_name=lambda t: t.render()))
 
         @r.get("/api/app/spools")
         @handler(write=False)

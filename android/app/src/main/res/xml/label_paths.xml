@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- only the folder of the label photo is shared with the camera app -->
+<paths>
+    <cache-path name="label" path="label/" />
+</paths>

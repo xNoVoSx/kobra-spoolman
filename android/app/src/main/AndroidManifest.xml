@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.NFC" />
     <!-- From Android 17 (API 37) the home network is blocked without this permission - the bridge lives there -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
-    <!-- Camera only to scan the pairing QR code; without a camera type the code -->
+    <!-- Camera to scan QR codes and to photograph filament labels; the app works without one -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <!-- The app also works without NFC (then without scanning/writing tags) -->
@@ -57,6 +57,16 @@
                 <data android:scheme="web+spoolman" />
             </intent-filter>
         </activity>
+        <!-- text recognition model (ML Kit via Play services): fetched with the installation -->
+        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="ocr" />
+        <!-- the camera app writes the label photo here -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.label"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/label_paths" />
+        </provider>
         <receiver android:name=".update.InstallReceiver" android:exported="false" />
         <receiver android:name=".monitor.VisionActionReceiver" android:exported="false" />
         <receiver android:name=".monitor.PrintWidget" android:exported="false" android:label="@string/widget_label">

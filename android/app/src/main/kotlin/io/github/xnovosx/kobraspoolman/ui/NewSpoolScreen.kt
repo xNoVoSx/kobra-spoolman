@@ -58,6 +58,7 @@ fun NewSpoolScreen(
     onNewFilament: () -> Unit,
     onCancel: () -> Unit,
     onCreate: (NewSpool) -> Unit,
+    onLabel: () -> Unit,
 ) {
     LaunchedEffect(Unit) { onLoad() }
     var query by rememberSaveable { mutableStateOf("") }
@@ -87,6 +88,7 @@ fun NewSpoolScreen(
                 Text(tr("New spool"), style = MaterialTheme.typography.headlineSmall)
             }
             if (tagUid != null) Hint(tr("Will be linked to the scanned tag {uid}.", "uid" to tagUid))
+            SecondaryButton(tr("Photograph the label"), onLabel, Modifier.fillMaxWidth(), enabled = canWrite)
             OutlinedTextField(
                 value = query, onValueChange = { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                 placeholder = { Text(tr("Search filament")) }, shape = RoundedCornerShape(14.dp),

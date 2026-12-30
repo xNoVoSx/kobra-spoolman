@@ -212,6 +212,15 @@ class BridgeClient(
     suspend fun createFilament(body: JsonObject): FilamentInfo =
         call("POST", "/api/app/filament", json.encodeToString(JsonObject.serializer(), body), FilamentResponse.serializer()).filament
 
+    /** What to create from a label photo's text (writes nothing). */
+    suspend fun readLabel(text: LabelText): LabelProposal =
+        call("POST", "/api/app/label", json.encodeToString(LabelText.serializer(), text), LabelProposal.serializer())
+
+    suspend fun setArticleNumber(filamentId: Int, code: String) {
+        call("PATCH", "/api/app/filament/$filamentId", json.encodeToString(JsonObject.serializer(),
+            JsonObject(mapOf("article_number" to JsonPrimitive(code)))), FilamentResponse.serializer())
+    }
+
     suspend fun authStatus(): AuthStatus = call("GET", "/api/auth/status", null, AuthStatus.serializer())
 
     suspend fun pair(code: String, name: String): PairResult =

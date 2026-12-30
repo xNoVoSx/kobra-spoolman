@@ -1,5 +1,11 @@
 package io.github.xnovosx.kobraspoolman.ui
 
+import kotlinx.coroutines.CancellationException
+import io.github.xnovosx.kobraspoolman.data.LabelReader
+import io.github.xnovosx.kobraspoolman.data.LabelProposal
+import io.github.xnovosx.kobraspoolman.data.LabelForm
+import android.net.Uri
+import android.content.Context
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -67,7 +73,7 @@ import kotlinx.serialization.json.JsonPrimitive
 sealed interface ScanResult {
     data class Known(val spoolId: Int) : ScanResult
     /** blank: the tag has no ACE content (empty sticker) - then write it instead of linking. */
-    data class Unknown(val uid: String, val blank: Boolean = false) : ScanResult
+    data class Unknown(val uid: String, val blank: Boolean = false, val original: Boolean = false) : ScanResult
     /** Spoolman filament label: new spool of this filament */
     data class Filament(val filamentId: Int) : ScanResult
 }
@@ -230,6 +236,56 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _catalog.value = it.catalog()
         _messages.send(tr("Filament “{name}” created", "name" to fil.displayName))
         done()
+    }
+
+    // ------------------------------------------------ new spool from a label photo
+    private val _label = MutableStateFlow<LabelProposal?>(null)
+    val label: StateFlow<LabelProposal?> = _label
+
+    fun clearLabel() { _label.value = null }
+
+    fun readLabel(context: Context, uri: Uri) = launchSafe {
+        val text = try {
+            LabelReader.read(context.applicationContext, uri)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // unreadable file, or Play services still downloading the recognition model
+            _messages.send(tr("The photo could not be read ({detail})", "detail" to (e.message ?: e.javaClass.simpleName)))
+            return@launchSafe
+        }
+        if (text.lines.isEmpty() && text.barcodes.isEmpty()) {
+            _messages.send(tr("Nothing readable on the photo"))
+            return@launchSafe
+        }
+        _label.value = it.readLabel(text)
+    }
+
+    /** Vendor, filament and spool as needed; then like every new spool. */
+    fun createFromLabel(form: LabelForm, tagUid: String?, done: (SpoolInfo) -> Unit) = launchSafe {
+        val p = _label.value ?: return@launchSafe
+        var catalog = it.catalog()
+        val filamentId = p.match ?: run {
+            val vendorId = catalog.vendors.firstOrNull { v -> v.name.equals(form.vendor.trim(), ignoreCase = true) }?.id
+                ?: it.createVendor(form.vendor.trim()).id
+            val created = it.createFilament(form.filamentJson(p, vendorId)).filamentId
+            // if creating the spool fails now, a second try must not create the filament again
+            _label.value = p.copy(match = created)
+            catalog = it.catalog()
+            created
+        }
+        _catalog.value = catalog
+        // remember the barcode of a filament that has none yet: next time it is recognised without reading
+        val known = catalog.filaments.firstOrNull { f -> f.filamentId == filamentId }
+        if (p.match != null && p.barcode != null && known != null && known.native["article_number"] == null) {
+            it.setArticleNumber(filamentId, p.barcode)
+        }
+        var spool = it.createSpool(NewSpool(filamentId, FilamentDraft.number(form.weight.trim()), null, null))
+        if (tagUid != null) spool = it.linkTag(spool.spoolId, tagUid).spool
+        _messages.send(tr("Spool #{id} created", "id" to spool.spoolId))
+        _label.value = null
+        refresh()
+        done(spool)
     }
 
     /** Get a tag number and have the next tag put on written with it. */
@@ -616,7 +672,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         try {
             _scans.send(ScanResult.Known(it.spoolByTag(tag.uid).spoolId))
         } catch (e: BridgeException) {
-            if (e.status == 404) _scans.send(ScanResult.Unknown(tag.uid, blank = tag.ace == null)) else throw e
+            if (e.status == 404) _scans.send(ScanResult.Unknown(tag.uid, blank = tag.ace == null, original = tag.ace?.brand == "AC")) else throw e
         }
     }
 

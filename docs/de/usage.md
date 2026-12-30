@@ -80,6 +80,16 @@ Refills): im Scan-Fenster der App *Stattdessen QR-Code scannen* öffnet die Spul
 dort in einen Slot legen und die Tags schreiben; der Tag eines alten Spulenkörpers wandert mit, und die App bietet an,
 die alte Spule zu archivieren.
 
+**Per Label-Foto** (App ≥ 1.24.0, Bridge ≥ 4.8.0): *Neue Spule → Label fotografieren*. Das Formular prüfen – die
+Texterkennung kann sich irren, und viele Labels nennen weder den genauen Farbton noch immer den Hersteller –, dann
+*Spule anlegen*; der Tag wird wie gewohnt geschrieben. Gibt es das Filament schon, kommt nur eine Spule dazu. Eine neue
+Farbe einer vorhandenen Sorte übernimmt deren Temperaturen, Dichte und Preis. Der Strichcode wird als Artikelnummer am
+Filament gespeichert, die nächste Rolle wird damit sofort erkannt.
+
+**Sticker wiederverwenden:** die Karte der Spule öffnen, zu der er gehören soll, und *Tags schreiben* / *Tags neu
+schreiben* drücken – der alte Inhalt wird überschrieben. Ein beschriebener Sticker ohne Spule bietet beim Scannen
+*Für eine Spule überschreiben* an. Original-Tags von Anycubic sind schreibgeschützt.
+
 ## Spule in die ACE einlegen
 
 Auf der Slot-Karte **Spule wechseln** (bei leerem Slot **Spule zuordnen**) drücken und die Spule

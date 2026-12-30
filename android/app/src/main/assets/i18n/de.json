@@ -725,5 +725,20 @@
  "The hint opens {app}.": "Der Hinweis öffnet {app}.",
  "VPN app for the hint": "VPN-App für den Hinweis",
  "Create it in Home Assistant under Profile → Security. The user needs access to the add-on – usually an administrator, add-ons are admin-only unless they allow others. The token can do what its user may; it is stored encrypted on this phone.": "Anlegen in Home Assistant unter Profil → Sicherheit. Der Benutzer braucht Zugriff auf das Add-on – meist ein Administrator, Add-ons sind nur für Admins, wenn sie es nicht anders erlauben. Der Token darf, was sein Benutzer darf; er wird auf diesem Handy verschlüsselt gespeichert.",
- "Home Assistant refuses this user the add-on – it is only open to administrators": "Home Assistant verweigert diesem Benutzer das Add-on – es ist nur für Administratoren offen"
+ "Home Assistant refuses this user the add-on – it is only open to administrators": "Home Assistant verweigert diesem Benutzer das Add-on – es ist nur für Administratoren offen",
+ "From a label photo": "Aus einem Label-Foto",
+ "Photograph the label so that the text fills most of the picture.": "Fotografiere das Label so, dass der Text den größten Teil des Bildes füllt.",
+ "Take a photo": "Foto aufnehmen",
+ "Take another photo": "Neues Foto",
+ "Choose a picture": "Bild auswählen",
+ "Reading the label …": "Label wird gelesen …",
+ "This filament exists already – only a new spool is created.": "Dieses Filament gibt es schon – es wird nur eine neue Spule angelegt.",
+ "Please check – text recognition can be wrong.": "Bitte prüfen – die Texterkennung kann sich irren.",
+ "Other values copied from {name}.": "Übrige Werte von {name} übernommen.",
+ "Name": "Name",
+ "Colour (RRGGBB)": "Farbe (RRGGBB)",
+ "The photo could not be read ({detail})": "Das Foto konnte nicht gelesen werden ({detail})",
+ "Nothing readable on the photo": "Auf dem Foto ist nichts Lesbares",
+ "Photograph the label": "Label fotografieren",
+ "Overwrite for a spool": "Für eine Spule überschreiben"
 }

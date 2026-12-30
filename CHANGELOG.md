@@ -8,6 +8,23 @@ Changes to the Orca patches and build: [orca-kobra CHANGELOG](https://github.com
 
 ## [Unreleased]
 
+## [4.8.0] – 2026-12-31
+
+### Added
+- **New spool from a label photo** (app 1.24.0, *New spool → Photograph the label*): the phone reads text and barcode
+  (ML Kit via Play services, ZXing; the photo stays on the phone), the bridge proposes vendor, name, material, colour
+  and temperatures (`POST /api/app/label`). A new colour of a known product line takes that line's values (not its
+  pressure advance or Z offset). The barcode is stored as the filament's article number and recognises the next roll.
+
+### Fixed
+- App: an already written sticker that belongs to no spool can be overwritten for a spool (before: only *New spool*
+  or *Link*, which left the old content on the sticker). Original Anycubic tags stay locked.
+
+## app 1.24.0 – 2026-12-31
+
+- New spool from a photo of the label
+- Overwrite a written sticker that belongs to no spool
+
 ## [4.7.0] – 2026-12-22
 
 ### Added
