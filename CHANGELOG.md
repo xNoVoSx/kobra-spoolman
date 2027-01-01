@@ -8,6 +8,16 @@ Changes to the Orca patches and build: [orca-kobra CHANGELOG](https://github.com
 
 ## [Unreleased]
 
+## [4.8.1] – 2027-01-01
+
+### Fixed
+- App 1.24.1: *Photograph the label* failed with "The photo could not be read" in the released APK. The build
+  removed parts of the text recognition that are only created at run time; the release workflow now checks for that.
+
+## app 1.24.1 – 2027-01-01
+
+- Fix: reading a label photo failed with an error message
+
 ## [4.8.0] – 2026-12-31
 
 ### Added

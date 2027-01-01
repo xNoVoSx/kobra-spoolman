@@ -33,6 +33,11 @@ jobs:
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: ./gradlew testDebugUnitTest assembleRelease
+      - name: Check that R8 kept what is created by reflection
+        run: |
+          # ML Kit registrars without a constructor = text recognition fails on the phone, debug builds and tests pass
+          awk '/^[^ ]/{name=$0; reg=/Registrar:$/} reg && /^ +public void <init>\(\)/{print "removed by R8: " name; bad=1} END{exit bad}' \
+            android/app/build/outputs/mapping/release/usage.txt
       - name: Check the signature and assemble the package
         run: |
           ver=$(sed -n 's/^versionName=//p' android/app/version.properties)

@@ -2,13 +2,16 @@
 
 from .i18n import tr
 
-__version__ = "4.8.0"
+__version__ = "4.8.1"
 __app_name__ = "ace-lane-bridge"
 __description__ = "Kobra S1 with ACE 2 Pro ↔ Spoolman ↔ OrcaSlicer"
 
 # Newest version first, shown in the web UI under "Settings" (the last 10 versions; the full history is in
 # CHANGELOG.md). Texts in English, German in locale/de.json.
 CHANGELOG = [
+    ("4.8.1", "2027-01-01", [
+        tr("App 1.24.1: reading a label photo failed on the phone with an error message"),
+    ]),
     ("4.8.0", "2026-12-31", [
         tr("Label photo (app 1.24.0): photograph the label of a new roll, check what was read, and the app creates vendor, filament and spool in Spoolman and writes the tag"),
         tr("App 1.24.0: a sticker that was written before and belongs to no spool can be overwritten right after scanning it"),

@@ -818,5 +818,6 @@
   "Transparent": "Transparent",
   "Nothing could be read from the photo": "Auf dem Foto war nichts zu lesen",
   "Label photo (app 1.24.0): photograph the label of a new roll, check what was read, and the app creates vendor, filament and spool in Spoolman and writes the tag": "Label-Foto (App 1.24.0): das Label einer neuen Rolle fotografieren, das Gelesene prüfen, und die App legt Hersteller, Filament und Spule in Spoolman an und schreibt den Tag",
-  "App 1.24.0: a sticker that was written before and belongs to no spool can be overwritten right after scanning it": "App 1.24.0: Ein schon beschriebener Sticker, der zu keiner Spule gehört, lässt sich direkt nach dem Scannen überschreiben"
+  "App 1.24.0: a sticker that was written before and belongs to no spool can be overwritten right after scanning it": "App 1.24.0: Ein schon beschriebener Sticker, der zu keiner Spule gehört, lässt sich direkt nach dem Scannen überschreiben",
+  "App 1.24.1: reading a label photo failed on the phone with an error message": "App 1.24.1: Das Lesen eines Label-Fotos brach am Handy mit einer Fehlermeldung ab"
 }
